@@ -1,0 +1,42 @@
+class Solution {
+    /*
+    N - obstacleGrid.length, M - obstacleGrid[0].length
+
+    dp[i][j] = Return the number of possible unique paths that the robot can take to reach the
+    obstacleGrid[i][j]
+
+    dp[i][j] = dp[i-1][j] if obstacleGrid[i-1][j] != 1 else 0 + dp[i][j-1] if obstacleGrid[i][j-1]
+    != 1 else 0
+
+    base cases
+    dp[0][0] = 1
+    dp[0][0 <= j < M] = 1 until first 1 then only zeros
+    dp[0 <= i < N][0] = 1 until first 1 then only zeros
+
+    result
+    dp[n][m]
+
+    time: O(N*M)
+    space: O(M)
+    */
+    public int uniquePathsWithObstacles(int[][] obstacleGrid) {
+        int n = obstacleGrid.length;
+        int m = obstacleGrid[0].length;
+        if (obstacleGrid[0][0] == 1 || obstacleGrid[n - 1][m - 1] == 1) {
+            return 0;
+        }
+        int[] dp = new int[m+1];
+        dp[1] = 1;
+
+        for (int i = 0; i < n; i++) {
+            for (int j = 1; j <= m; j++) {
+                if(obstacleGrid[i][j-1] == 1){
+                    dp[j] = 0;
+                } else{
+                    dp[j] = dp[j] + dp[j - 1];
+                }  
+            }
+        }
+        return dp[m];
+    }
+}
